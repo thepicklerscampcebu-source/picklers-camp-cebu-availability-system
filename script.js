@@ -12,16 +12,15 @@ let bookingName = "";
 let bookingContact = "";
 let bookingAddress = "";
 
-// Apps Script Web App URL - USE LINK FOR TESTING IF ONGOING TROUBLESHOOTING: https://script.google.com/macros/s/AKfycbzGreoLN4DfcMPG_8E05DetWeJp29gthoblv9LFSysiCATD-SQHimYAYGLVQCB4nhcwzg/exec
-const webAppUrl = "https://script.google.com/macros/s/AKfycbwOFukRcUS77GBa_qWqjHy0xetCe_PYC_SUiMIF5rKFUBHdf_p4CyI22YkmHELII52OJw/exec"; //PROD RELEASE LINK: https://script.google.com/macros/s/AKfycbwOFukRcUS77GBa_qWqjHy0xetCe_PYC_SUiMIF5rKFUBHdf_p4CyI22YkmHELII52OJw/exec
+// Apps Script Web App URL - USE LINK FOR TESTING IF ONGOING TROUBLESHOOTING: https://script.google.com/macros/s/AKfycbwWrr0zru5dGX7eDuYfaYOYmL6Wx6yHBmx-MegRd-YUGMk4nBLGv6kj5cCTUueJzcbnuQ/exec
+const webAppUrl = "https://script.google.com/macros/s/AKfycby7u5V0psYXDZ4-bMLKmVJm7l4vG4cgBFgFjjqR5ymJ5PFsH2Vzk9LvdLtFYJ31fVLkMA/exec"; //PROD RELEASE LINK: https://script.google.com/macros/s/AKfycby7u5V0psYXDZ4-bMLKmVJm7l4vG4cgBFgFjjqR5ymJ5PFsH2Vzk9LvdLtFYJ31fVLkMA/exec
 
 
 function sortCourts(courts) {
 
   const order = {
     "Court 1": 1,
-    "Court 2": 2,
-    "Court 3": 3
+    "Court 2": 2
   };
 
   return [...courts].sort((a, b) => order[a] - order[b]);
@@ -380,28 +379,11 @@ function isClosedHour(hour) {
 
   if (!selectedDate) return false;
 
-  const day = selectedDate.getDay();
-  // Sunday = 0
-  // Monday = 1
-  // Tuesday = 2
-  // Wednesday = 3
-  // Thursday = 4
-  // Friday = 5
-  // Saturday = 6
-
-  // 2AM - 7AM is ALWAYS closed
-  if (hour >= 2 && hour < 7) {
+  // 12AM - 7AM is ALWAYS closed
+  if (hour >= 0 && hour < 7) {
     return true;
   }
 
-  // Tuesday-Friday:
-  // also close 12AM-2AM
-  if (day >= 2 && day <= 5 && hour < 2) {
-    return true;
-  }
-
-  // Saturday-Monday:
-  // 12AM-2AM remains open
   return false;
 
 }
@@ -414,7 +396,7 @@ function generateGrid(){
 
   grid.innerHTML = "";
 
-  const courts = ["Court 1", "Court 2", "Court 3"];
+  const courts = ["Court 1", "Court 2"];
 
   for(let hour = 0; hour <= 23; hour++){
 
@@ -617,8 +599,7 @@ document
       
           const order = {
             "Court 1": 1,
-            "Court 2": 2,
-            "Court 3": 3
+            "Court 2": 2
           };
       
           if (order[a.court] !== order[b.court]) {
@@ -630,8 +611,8 @@ document
         });
 
       
-      // redirect - USE TESTING LINK IF ONGOING TROUBLESHOOTING: https://thepicklerscampcebu-source.github.io/picklers-camp-lapu-lapu/test.html
-      window.location.href = "https://thepicklerscampcebu-source.github.io/picklers-camp-lapu-lapu/"
+      // redirect - USE TESTING LINK IF ONGOING TROUBLESHOOTING: https://thepicklerscampcebu-source.github.io/pickleball-booking/test.html
+      window.location.href = "https://thepicklerscampcebu-source.github.io/pickleball-booking/"
         + "?date=" + encodeURIComponent(formattedDate)
         + "&slots=" + encodeURIComponent(JSON.stringify(sortedSlots))
       
