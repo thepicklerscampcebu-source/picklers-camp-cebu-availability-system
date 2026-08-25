@@ -380,7 +380,7 @@ function isClosedHour(hour) {
   if (!selectedDate) return false;
 
   // 12AM - 7AM is ALWAYS closed
-  if (hour >= 0 && hour < 7) {
+  if (hour >= 0 && hour < 16) {
     return true;
   }
 
