@@ -379,13 +379,23 @@ function isClosedHour(hour) {
 
   if (!selectedDate) return false;
 
-  // 12AM - 7AM is ALWAYS closed
-  if (hour >= 0 && hour < 16) {
+  // Always closed: 12:00 AM - 7:00 AM
+  if (hour >= 0 && hour < 7) {
+    return true;
+  }
+
+  // Starting September 5, 2026:
+  // Close 7:00 AM - 4:00 PM
+  const closureDate = new Date(2026, 8, 5); // Month is 0-based (8 = September)
+
+  const bookingDate = new Date(selectedDate);
+  bookingDate.setHours(0, 0, 0, 0);
+
+  if (bookingDate >= closureDate && hour >= 7 && hour < 16) {
     return true;
   }
 
   return false;
-
 }
 
 
